@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constancia de Alumno Regular - UBA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #d0d0d0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+        }
+        .certificado {
+            max-width: 800px;
+            width: 100%;
+            background: #fefefe;
+            padding: 40px 50px 50px 50px;
+            border: 1px solid #888;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .certificado::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid #ccc;
+            pointer-events: none;
+        }
+        .membrete {
+            text-align: center;
+            border-bottom: 2px solid #1a2b4c;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .membrete .uba {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #1a2b4c;
+        }
+        .membrete .uba span {
+            font-size: 18px;
+            font-weight: normal;
+            display: block;
+            letter-spacing: 6px;
+            margin-top: 2px;
+        }
+        .membrete .cbc {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #1a2b4c;
+            margin-top: 5px;
+        }
+        .membrete .secretaria {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #1a2b4c;
+            margin-top: 2px;
+        }
+        .titulo {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #1a2b4c;
+            margin: 25px 0 20px 0;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 12px;
+        }
+        .cuerpo {
+            font-size: 17px;
+            line-height: 2.1;
+            text-align: justify;
+            margin: 20px 0 30px 0;
+            padding: 0 5px;
+        }
+        .cuerpo .destacado {
+            font-weight: bold;
+        }
+        .cuerpo .nombre {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+            margin: 10px 0 2px 0;
+        }
+        .cuerpo .dni {
+            text-align: center;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .fecha {
+            text-align: right;
+            font-size: 16px;
+            margin: 25px 0 35px 0;
+            padding-right: 10px;
+        }
+        .firma {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .firma .linea {
+            border-top: 1px solid #000;
+            width: 220px;
+            margin: 30px auto 5px auto;
+        }
+        .firma .cargo {
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 3px;
+        }
+        .sello-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .sello-redondo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid #1a2b4c;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #1a2b4c;
+            background: rgba(200, 215, 235, 0.15);
+            box-shadow: 0 0 0 2px #fefefe, 0 0 0 4px #1a2b4c, 2px 3px 8px rgba(0,0,0,0.2);
+            line-height: 1.3;
+            padding: 5px;
+            position: relative;
+            transform: rotate(-8deg);
+            opacity: 0.85;
+        }
+        .sello-redondo .sello-uba {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+        .sello-redondo .sello-cbc {
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+        .sello-redondo .sello-fecha {
+            font-size: 8px;
+            font-weight: normal;
+            margin-top: 3px;
+            border-top: 1px solid #1a2b4c;
+            padding-top: 3px;
+            width: 70%;
+        }
+        .sello-redondo::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border-radius: 50%;
+            border: 1px dashed rgba(26, 43, 76, 0.2);
+            pointer-events: none;
+        }
+        .sello-texto {
+            font-size: 14px;
+            color: #444;
+            font-style: italic;
+        }
+        .sello-texto span {
+            font-weight: bold;
+            font-style: normal;
+        }
+        @media (max-width: 600px) {
+            .certificado {
+                padding: 20px 20px 30px 20px;
+            }
+            .membrete .uba {
+                font-size: 24px;
+            }
+            .membrete .uba span {
+                font-size: 14px;
+            }
+            .cuerpo {
+                font-size: 15px;
+            }
+            .sello-redondo {
+                width: 75px;
+                height: 75px;
+                font-size: 9px;
+            }
+            .sello-redondo .sello-uba {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="certificado">
+
+        <div class="membrete">
+            <div class="uba">
+                UBA
+                <span>Universidad de Buenos Aires</span>
+            </div>
+            <div class="cbc">CICLO BÁSICO COMÚN</div>
+            <div class="secretaria">SECRETARÍA DE ALUMNO</div>
+        </div>
+
+        <div class="titulo">CONSTANCIA DE ALUMNO REGULAR</div>
+
+        <div class="cuerpo">
+            La Secretaría de Alumno del Ciclo Básico Común de la Universidad de Buenos Aires <span class="destacado">CERTIFICA</span> que:
+            <br><br>
+            <span class="nombre">Josefina Gatti</span>
+            <span class="dni">DNI Nº 48.389.929</span>
+            <br>
+            se encuentra inscripto como alumno regular en la carrera de <span class="destacado">Psicología</span>, correspondiente al ciclo lectivo <span class="destacado">2026</span>, cumpliendo con las condiciones académicas establecidas por esta casa de estudios.
+            <br><br>
+            Se expide la presente constancia a solicitud del interesado, para ser presentada ante los fines que estime pertinentes.
+        </div>
+
+        <div class="fecha" id="fechaAuto">
+            Ciudad Autónoma de Buenos Aires, _____
+        </div>
+
+        <div class="firma">
+            <div class="linea"></div>
+            <div class="cargo">Secretaria de Alumno</div>
+            <div class="cargo">Ciclo Básico Común - UBA</div>
+
+            <div class="sello-container">
+                <div class="sello-redondo" id="selloFecha">
+                    <span class="sello-uba">UBA</span>
+                    <span class="sello-cbc">CBC</span>
+                    <span class="sello-fecha">2026</span>
+                </div>
+                <div class="sello-texto">
+                    <span>Lucia Eksiyan - firma apoderada</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            const meses = [
+                'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+            ];
+            const ahora = new Date();
+            const dia = ahora.getDate();
+            const mes = meses[ahora.getMonth()];
+            const año = ahora.getFullYear();
+
+            const fechaElem = document.getElementById('fechaAuto');
+            if (fechaElem) {
+                fechaElem.textContent = 'Ciudad Autónoma de Buenos Aires, ' + dia + ' de ' + mes + ' de ' + año;
+            }
+
+            const selloFecha = document.getElementById('selloFecha');
+            if (selloFecha) {
+                const añoSpan = selloFecha.querySelector('.sello-fecha');
+                if (añoSpan) {
+                    añoSpan.textContent = año;
+                }
+            }
+        })();
+    </script>
+
+</body>
+</html>
